@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const load=createRequire(resolve(process.argv[2]??'.','local.cjs'));
+const {PGlite}=load('@electric-sql/pglite');
+const {vector}=load('@electric-sql/pglite-pgvector');
+const db=new PGlite({extensions:{vector}});
+const read=name=>readFile(new URL(`../supabase/migrations/${name}.sql`,import.meta.url),'utf8');
+try {
+  await db.exec(`create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql as $$select null::uuid$$;`);
+  for(const name of ['001_access','002_knowledge','003_patients','004_retrieval']) await db.exec(await read(name));
+  await db.exec(`drop function public.search_patient_evidence(uuid,uuid,text,extensions.vector);
+    drop table public.patient_chunks;
+    alter table public.documents drop column last_version_no;
+    alter table public.document_versions drop column version_no,drop column trashed_at,add published date,add rights text,add expires_at timestamptz;
+    alter function public.change_patient(uuid,text,uuid,timestamptz,uuid,text,text,date,text,boolean,jsonb) rename to fixture_change_patient;
+    create function public.change_patient(uuid,text,uuid,timestamptz,uuid,text,text,date,text,boolean) returns uuid language sql as $$select null::uuid$$;
+    insert into auth.users values ('10000000-0000-0000-0000-000000000001');
+    insert into public.documents(id,url) values ('20000000-0000-0000-0000-000000000001','https://example.org/fixture');
+    insert into public.document_versions(document_id,title,author,digest,created_at) select id,'Fixture','',i::text,now()+i*interval '1 second' from public.documents cross join generate_series(1,2) i;`);
+  const upgrade=await read('005_upgrade_live_rag');
+  await db.exec(upgrade);
+  const {rows}=await db.query('select version_no,digest from public.document_versions order by version_no');
+  assert.deepEqual(rows,[{version_no:1,digest:'1'},{version_no:2,digest:'2'}]);
+  assert.equal((await db.query('select count(*)::int n from auth.users')).rows[0].n,1);
+  assert.equal((await db.query("select count(*)::int n from public.search_patient_evidence('10000000-0000-0000-0000-000000000001'::uuid,null,'fixture',null)")).rows[0].n,0);
+  assert.equal((await db.query("select has_function_privilege('authenticated','public.search_patient_evidence(uuid,uuid,text,extensions.vector)','EXECUTE') allowed")).rows[0].allowed,false);
+  console.log('Legacy upgrade passed');
+} finally {await db.close();}
