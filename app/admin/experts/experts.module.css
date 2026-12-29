@@ -1,0 +1,68 @@
+.addForm,
+.expertCard {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+form.addForm {
+  max-width: 44rem;
+  padding: .875rem;
+}
+
+.addForm input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.expertList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.expertCard {
+  justify-content: space-between;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.expertEmail {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.expertStatus {
+  border-radius: 2rem;
+  padding: .2rem .6rem;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.linked { background: #dceee0; color: #22523a; }
+.unlinked { background: #eceef0; color: #48505a; }
+
+.expertAction {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .45rem .65rem;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.expertAction[value="disable"] { color: #963a30; }
+.expertAction:hover { border-color: currentColor; }
+
+@media (max-width: 36rem) {
+  .addForm > * { flex-basis: 100%; }
+  .addForm input { flex-basis: 100%; }
+}

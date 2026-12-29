@@ -1,0 +1,7 @@
+{
+  "url": "https://example.org/an-yen/synthetic-smoke-test",
+  "title": "Dữ liệu giả lập kiểm thử ingest — không phải nguồn chuyên môn",
+  "author": "An Yên (dữ liệu giả lập)",
+  "published": "2025-01-01",
+  "chunks": ["Đoạn văn giả lập dùng để kiểm tra việc tạo embedding và lưu phiên bản ở trạng thái chờ duyệt. Không duyệt hoặc dùng đoạn này để tư vấn."]
+}

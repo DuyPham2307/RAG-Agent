@@ -1,0 +1,147 @@
+.page {
+	line-height: 1.55;
+}
+.page > a:first-child,
+.card a {
+	color: var(--green);
+}
+.page h1 {
+	margin-bottom: 0.25rem;
+}
+.card {
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: clamp(1rem, 3vw, 2rem);
+	margin: 1.5rem 0;
+	overflow-wrap: anywhere;
+}
+.card h2,
+.card h3 {
+	margin-top: 0;
+}
+.fields,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+.fields > label {
+	flex: 1 1 15rem;
+}
+.card label {
+	display: block;
+	font-weight: 600;
+}
+.card :is(input, select, textarea) {
+	display: block;
+	width: 100%;
+	padding: 0.55rem;
+	border: 1px solid #87978f;
+	border-radius: 6px;
+	background: white;
+	color: var(--ink);
+	font: inherit;
+}
+.card input[type="checkbox"] {
+	display: inline-block;
+	width: auto;
+	margin-right: 0.5rem;
+}
+.card fieldset {
+	min-width: 0;
+	display: grid;
+	gap: 0.75rem;
+	border: 1px solid var(--line);
+	padding: 1rem;
+}
+.card textarea {
+	min-height: 14rem;
+	resize: vertical;
+}
+.card button {
+	padding: 0.55rem 0.9rem;
+	border: 1px solid var(--green);
+	border-radius: 6px;
+	background: white;
+	color: var(--ink);
+	font: inherit;
+	cursor: pointer;
+}
+.card button[type="submit"],
+.card button[aria-pressed="true"] {
+	background: var(--green);
+	color: white;
+}
+.card button:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+.card summary {
+	cursor: pointer;
+}
+.text {
+	white-space: pre-wrap;
+	overflow: auto;
+	max-height: 30rem;
+	padding: 1rem;
+	background: var(--paper);
+	font: inherit;
+}
+.error {
+	color: #9c2f25;
+}
+.actions {
+	margin-top: 1rem;
+	align-items: center;
+}
+.card fieldset {
+	padding: 0;
+	margin: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.page{max-width:1400px;padding-inline:clamp(16px,4vw,56px)}.card{margin:0;padding:clamp(14px,2vw,26px);background:#fffdf8;min-width:0}.page>.card{margin-top:16px}.card[hidden]{display:none}.card :is(button,input:not([type=checkbox]),select,summary){min-height:44px}.card summary{align-content:center}.card button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--green)}
+.workspace{display:grid;gap:16px;align-items:start;margin-top:24px}.workspace ul{list-style:none;padding:0;display:grid;gap:8px}.workspace li button{text-align:left;width:100%;overflow-wrap:anywhere}.workspace time{font-size:.82rem}.workspace dd{margin:0 0 .65rem}.workspace dt{font-weight:700;font-size:.85rem;color:var(--muted)}.workspace fieldset{margin-top:18px;background:#eff3ec;padding:14px;border-radius:10px}
+.badge{display:inline-block;border-radius:30px;padding:3px 8px;background:#e7ebe6;color:#394b42;font-size:.8rem;font-weight:700}.badge[data-state=pending]{background:#fff1ce;color:#734600}.badge[data-state=approved]{background:#dceee0;color:#22523a}.card .danger{border-color:#963a30;color:#963a30}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0}.steps li{border:1px solid var(--line);border-radius:30px;padding:8px 12px}.steps [aria-current=step]{background:var(--green);color:white}.chunks{max-height:26rem;overflow:auto}.card input::file-selector-button{padding:8px;border:0;border-radius:6px;margin-right:8px;background:#e2ede3;color:var(--ink);cursor:pointer}
+@media(min-width:850px){.workspace{grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr)}}
+
+.card { border-radius:18px; box-shadow:0 4px 18px #24433508; }
+.card button, .card :is(select,textarea,input:not([type=checkbox])) { border-radius:11px; border-color:#a8bcb1; padding:11px 14px; }
+.card button { font-weight:600; box-shadow:0 2px 4px #2548380a; }
+.card button[type=submit]:enabled:hover { background:#193f32; }
+.card button[aria-pressed=true] { background:#e5f1e8; color:#153e31; box-shadow:inset 4px 0 var(--green); }
+.card label:has(input[type=checkbox]) { padding:10px 12px; border:1px solid var(--line); background:white; border-radius:10px; font-weight:500; }
+.card label:has(input:checked) { border-color:#75a38b; background:#e0efe4; }
+.card label input[type=checkbox] { width:20px; margin:0; }
+.card .danger { background:#fff4f1; border-color:#e4b7ae; }
+.workspace h3 { margin:20px 0 4px; }
+.workspace h3 + p { margin:0; color:var(--muted); }
+.workspace label + label { margin-top:8px; }
+.workspace dl { display:grid; grid-template-columns: minmax(90px,25%) 1fr; gap:4px 12px; }
+.workspace dd { min-width:0; }
+.text { border-radius:12px; line-height:1.75; }
+@media(max-width:849px){.workspace { grid-template-columns:minmax(0,1fr); } .workspace section:first-child { max-height:52vh; overflow:auto; } }
+
+.fields > div { flex:1 1 15rem; min-width:0; }
+.fields > div > label { display:inline; }
+.card :is(input,select,textarea):focus { border-color:var(--green); box-shadow:0 0 0 3px #dcebe1; outline:none; }
+.card select { appearance:none; padding-right:38px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%23275b49' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center no-repeat; }
+.card details > summary { font-weight:600; color:var(--green); }
+.card :global(.field-help) { position:relative; display:inline-flex; vertical-align:middle; margin-inline-start:2px; }
+.card :global(button.help-icon) { display:grid; place-items:center; width:24px; height:24px; min-height:24px; padding:0; border:0; border-radius:50%; background:transparent; color:#536a5e; box-shadow:none; }
+.card :global(button.help-icon:hover) { background:#edf3ec; box-shadow:none; }
+.card :global(.help-icon:focus-visible) { outline:2px solid var(--green); outline-offset:1px; }
+.card :global(.help-icon svg) { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
+.card :global(.help-tooltip) { position:absolute; z-index:4; bottom:100%; left:50%; transform:translateX(-50%); width:min(215px,55vw); padding:9px 12px; background:#244b3d; color:white; border-radius:9px; font-size:.82rem; font-weight:400; visibility:hidden; box-shadow:0 4px 14px #24433520; }
+.card :global(.field-help:not([data-dismissed=true]):is(:focus-within,[data-open=true]) .help-tooltip) { visibility:visible; }
+@media (hover:hover) { .card :global(.field-help:not([data-dismissed=true]):hover .help-tooltip) { visibility:visible; } }
+@media(max-width:580px){.card :global(.help-tooltip){left:auto;right:0;transform:none;max-width:50vw}}
+.filterField { display:grid; gap:5px; margin-bottom:12px; }
+.card .filterField label { display:inline; font-size:.9rem; }
+.card details { padding:6px 12px; border:1px solid var(--line); border-radius:11px; background:white; }
+.card details[open] { padding-bottom:14px; }
+.steps li { font-size:.875rem; }
+
